@@ -118,9 +118,12 @@ a { color: var(--ember); }
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1.25rem;
   min-height: 64px;
 }
+
+/* Logo on the left, everything else pushed to the right */
+.header-inner .logo { margin-right: auto; }
 
 .logo {
   font-family: var(--serif);
@@ -146,7 +149,8 @@ a { color: var(--ember); }
 
 .site-nav a:not(.btn):hover { color: var(--gold); }
 
-/* Language menu in the header (shown once a second language is available) */
+/* Language menu in the header bar, visible at every screen width
+   (shown once a second language is available) */
 .lang-switch { display: block; }
 
 .lang-switch[hidden] { display: none; }
@@ -693,7 +697,12 @@ textarea { resize: vertical; }
     grid-template-columns: 1fr;
   }
 
-  .nav-toggle { display: flex; }
+  /* Keep the menu button at the far right, after the language menu */
+  .nav-toggle {
+    display: flex;
+    order: 1;
+    margin-left: -0.5rem;
+  }
 
   .site-nav {
     display: none;
