@@ -17,9 +17,9 @@ const OPENING_HOURS = {
 // translation stays in English.
 //
 // To try a language, open the site with ?lang=<code> (for example ?lang=es).
-// To offer it in the footer language menu, add its code to LANGUAGES.
+// To offer it in the header language menu, add its code to LANGUAGES.
 const DEFAULT_LANGUAGE = 'en';
-const LANGUAGES = ['en'];
+const LANGUAGES = ['en', 'kn'];
 const LOCALE_FILES = ['common', 'menu', 'messages'];
 const RTL_LANGUAGES = ['ar', 'fa', 'he', 'ur'];
 
@@ -136,7 +136,7 @@ async function loadLanguage(language) {
   applyTranslations();
 }
 
-// Footer language menu: shown once there is more than one language to choose from
+// Header language menu: shown once there is more than one language to choose from
 function setUpLanguageMenu() {
   const codes = [...new Set([...LANGUAGES, currentLanguage])];
   if (codes.length < 2) return;

@@ -146,6 +146,35 @@ a { color: var(--ember); }
 
 .site-nav a:not(.btn):hover { color: var(--gold); }
 
+/* Language menu in the header (shown once a second language is available) */
+.lang-switch { display: block; }
+
+.lang-switch[hidden] { display: none; }
+
+.site-header .lang-switch select {
+  width: auto;
+  padding: 0.4em 0.7em;
+  border-color: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.site-header .lang-switch option {
+  background: var(--char);
+  color: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -653,20 +682,6 @@ textarea { resize: vertical; }
 
 .footer-inner p { margin: 0; }
 
-.lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  font-weight: 400;
-  color: inherit;
-}
-
-.lang-switch[hidden] { display: none; }
-
-.lang-switch select {
-  width: auto;
-  padding: 0.35em 0.6em;
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 800px) {
