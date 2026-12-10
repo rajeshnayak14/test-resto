@@ -1,0 +1,83 @@
+{
+  "eyebrow": "The menu",
+  "title": "What we're cooking",
+  "categories_label": "Menu categories",
+  "tabs": {
+    "starters": "Starters",
+    "mains": "Mains",
+    "desserts": "Desserts",
+    "drinks": "Drinks"
+  },
+  "tags": {
+    "vegetarian": "Vegetarian",
+    "non_alcoholic": "Non-alcoholic"
+  },
+  "starters": {
+    "hearth_bread": {
+      "name": "Hearth Bread",
+      "description": "Warm sourdough, whipped thyme butter, sea salt."
+    },
+    "charred_carrots": {
+      "name": "Charred Carrots",
+      "description": "Honey, labneh, toasted hazelnuts, dill."
+    },
+    "burrata_tomato": {
+      "name": "Burrata & Tomato",
+      "description": "Heirloom tomatoes, basil oil, grilled bread."
+    },
+    "mussels": {
+      "name": "Wood-Roasted Mussels",
+      "description": "White wine, garlic, chili, parsley."
+    }
+  },
+  "mains": {
+    "roast_chicken": {
+      "name": "Half Roast Chicken",
+      "description": "Lemon, thyme, roasted potatoes, pan jus."
+    },
+    "ribeye": {
+      "name": "Ember-Grilled Ribeye",
+      "description": "12 oz, smoked butter, charred onions, fries."
+    },
+    "salmon": {
+      "name": "Cedar Plank Salmon",
+      "description": "Fennel slaw, new potatoes, herb sauce."
+    },
+    "pappardelle": {
+      "name": "Wild Mushroom Pappardelle",
+      "description": "Fresh pasta, roasted mushrooms, parmesan, sage."
+    }
+  },
+  "desserts": {
+    "cheesecake": {
+      "name": "Burnt Basque Cheesecake",
+      "description": "Seasonal fruit compote."
+    },
+    "chocolate_pot": {
+      "name": "Dark Chocolate Pot",
+      "description": "Olive oil, sea salt, shortbread."
+    },
+    "stone_fruit": {
+      "name": "Roasted Stone Fruit",
+      "description": "Vanilla ice cream, almond crumble."
+    }
+  },
+  "drinks": {
+    "old_fashioned": {
+      "name": "Smoked Old Fashioned",
+      "description": "Bourbon, demerara, orange, applewood smoke."
+    },
+    "thyme_spritz": {
+      "name": "Thyme Spritz",
+      "description": "Aperitivo, sparkling wine, thyme, grapefruit."
+    },
+    "house_wine": {
+      "name": "House Wine",
+      "description": "Red, white, or rosé by the glass."
+    },
+    "lemonade": {
+      "name": "Garden Lemonade",
+      "description": "Fresh lemon, mint, cucumber."
+    }
+  }
+}

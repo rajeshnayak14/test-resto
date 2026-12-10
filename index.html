@@ -3,27 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ember & Thyme — a neighborhood restaurant serving seasonal, wood-fired cooking.">
-  <title>Ember &amp; Thyme | Seasonal Wood-Fired Kitchen</title>
+  <meta name="description" content="Ember & Thyme — a neighborhood restaurant serving seasonal, wood-fired cooking." data-i18n-content="meta.description">
+  <title data-i18n="meta.title">Ember &amp; Thyme | Seasonal Wood-Fired Kitchen</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <!--
+    Translations: every element with a data-i18n attribute is filled from
+    locales/<language>/*.json. The English text here is the default and is
+    mirrored in locales/en/. Keys look like "section.key" (common.json) or
+    "menu:section.key" (menu.json).
+  -->
 
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="logo">Ember <span>&amp;</span> Thyme</a>
 
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+      <button class="nav-toggle" aria-label="Toggle navigation" data-i18n-aria-label="nav.toggle" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
 
       <nav class="site-nav" id="site-nav">
-        <a href="#about">About</a>
-        <a href="#menu">Menu</a>
-        <a href="#events">Events</a>
-        <a href="#visit">Visit</a>
-        <a href="#faq">FAQ</a>
-        <a href="#reserve" class="btn btn-small">Reserve</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#events" data-i18n="nav.events">Events</a>
+        <a href="#visit" data-i18n="nav.visit">Visit</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#reserve" class="btn btn-small" data-i18n="nav.reserve">Reserve</a>
       </nav>
     </div>
   </header>
@@ -36,15 +43,16 @@
         <p class="status" data-open-status hidden>
           <span class="status-dot" aria-hidden="true"></span><span class="status-text"></span>
         </p>
-        <p class="eyebrow">Seasonal &middot; Wood-fired &middot; Local</p>
-        <h1>Simple food,<br>cooked over fire.</h1>
-        <p class="hero-text">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Seasonal &middot; Wood-fired &middot; Local</p>
+        <h1 data-i18n="hero.title">Simple food,
+          cooked over fire.</h1>
+        <p class="hero-text" data-i18n="hero.text">
           A neighborhood kitchen where the menu follows the seasons
           and every dish starts at the hearth.
         </p>
         <div class="hero-actions">
-          <a href="#reserve" class="btn">Book a table</a>
-          <a href="#menu" class="btn btn-ghost">View the menu</a>
+          <a href="#reserve" class="btn" data-i18n="hero.book">Book a table</a>
+          <a href="#menu" class="btn btn-ghost" data-i18n="hero.view_menu">View the menu</a>
         </div>
       </div>
     </section>
@@ -53,15 +61,15 @@
     <section class="section" id="about">
       <div class="container about-grid">
         <div>
-          <p class="eyebrow">Our story</p>
-          <h2>A table for the whole neighborhood</h2>
-          <p>
+          <p class="eyebrow" data-i18n="about.eyebrow">Our story</p>
+          <h2 data-i18n="about.title">A table for the whole neighborhood</h2>
+          <p data-i18n="about.paragraph_1">
             Ember &amp; Thyme opened with one idea: cook honest food with
             ingredients from farms we know by name. Our wood-fired oven is
             the heart of the kitchen, and almost everything on the menu
             passes through it.
           </p>
-          <p>
+          <p data-i18n="about.paragraph_2">
             Whether you're stopping in for a quick weeknight dinner or
             celebrating something big, we'll save you a seat.
           </p>
@@ -71,22 +79,22 @@
           <li>
             <span class="highlight-icon" aria-hidden="true">🔥</span>
             <div>
-              <h3>Wood-fired</h3>
-              <p>Oak and applewood give every dish its character.</p>
+              <h3 data-i18n="about.highlights.wood_fired.title">Wood-fired</h3>
+              <p data-i18n="about.highlights.wood_fired.text">Oak and applewood give every dish its character.</p>
             </div>
           </li>
           <li>
             <span class="highlight-icon" aria-hidden="true">🌿</span>
             <div>
-              <h3>Seasonal</h3>
-              <p>The menu changes with what's growing nearby.</p>
+              <h3 data-i18n="about.highlights.seasonal.title">Seasonal</h3>
+              <p data-i18n="about.highlights.seasonal.text">The menu changes with what's growing nearby.</p>
             </div>
           </li>
           <li>
             <span class="highlight-icon" aria-hidden="true">🍷</span>
             <div>
-              <h3>Well-poured</h3>
-              <p>A short, thoughtful list of wines and cocktails.</p>
+              <h3 data-i18n="about.highlights.well_poured.title">Well-poured</h3>
+              <p data-i18n="about.highlights.well_poured.text">A short, thoughtful list of wines and cocktails.</p>
             </div>
           </li>
         </ul>
@@ -97,86 +105,86 @@
     <section class="section section-alt" id="menu">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">The menu</p>
-          <h2>What we're cooking</h2>
+          <p class="eyebrow" data-i18n="menu:eyebrow">The menu</p>
+          <h2 data-i18n="menu:title">What we're cooking</h2>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Menu categories">
-          <button class="tab active" role="tab" aria-selected="true" data-target="starters">Starters</button>
-          <button class="tab" role="tab" aria-selected="false" data-target="mains">Mains</button>
-          <button class="tab" role="tab" aria-selected="false" data-target="desserts">Desserts</button>
-          <button class="tab" role="tab" aria-selected="false" data-target="drinks">Drinks</button>
+        <div class="tabs" role="tablist" aria-label="Menu categories" data-i18n-aria-label="menu:categories_label">
+          <button class="tab active" role="tab" aria-selected="true" data-target="starters" data-i18n="menu:tabs.starters">Starters</button>
+          <button class="tab" role="tab" aria-selected="false" data-target="mains" data-i18n="menu:tabs.mains">Mains</button>
+          <button class="tab" role="tab" aria-selected="false" data-target="desserts" data-i18n="menu:tabs.desserts">Desserts</button>
+          <button class="tab" role="tab" aria-selected="false" data-target="drinks" data-i18n="menu:tabs.drinks">Drinks</button>
         </div>
 
         <div class="menu-panel" id="starters" role="tabpanel">
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Hearth Bread</h3><span class="price">$7</span></div>
-            <p>Warm sourdough, whipped thyme butter, sea salt.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:starters.hearth_bread.name">Hearth Bread</h3><span class="price">$7</span></div>
+            <p data-i18n="menu:starters.hearth_bread.description">Warm sourdough, whipped thyme butter, sea salt.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Charred Carrots</h3><span class="price">$11</span></div>
-            <p>Honey, labneh, toasted hazelnuts, dill. <span class="tag">Vegetarian</span></p>
+            <div class="menu-item-head"><h3 data-i18n="menu:starters.charred_carrots.name">Charred Carrots</h3><span class="price">$11</span></div>
+            <p><span data-i18n="menu:starters.charred_carrots.description">Honey, labneh, toasted hazelnuts, dill.</span> <span class="tag" data-i18n="menu:tags.vegetarian">Vegetarian</span></p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Burrata &amp; Tomato</h3><span class="price">$14</span></div>
-            <p>Heirloom tomatoes, basil oil, grilled bread. <span class="tag">Vegetarian</span></p>
+            <div class="menu-item-head"><h3 data-i18n="menu:starters.burrata_tomato.name">Burrata &amp; Tomato</h3><span class="price">$14</span></div>
+            <p><span data-i18n="menu:starters.burrata_tomato.description">Heirloom tomatoes, basil oil, grilled bread.</span> <span class="tag" data-i18n="menu:tags.vegetarian">Vegetarian</span></p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Wood-Roasted Mussels</h3><span class="price">$16</span></div>
-            <p>White wine, garlic, chili, parsley.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:starters.mussels.name">Wood-Roasted Mussels</h3><span class="price">$16</span></div>
+            <p data-i18n="menu:starters.mussels.description">White wine, garlic, chili, parsley.</p>
           </article>
         </div>
 
         <div class="menu-panel" id="mains" role="tabpanel" hidden>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Half Roast Chicken</h3><span class="price">$26</span></div>
-            <p>Lemon, thyme, roasted potatoes, pan jus.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:mains.roast_chicken.name">Half Roast Chicken</h3><span class="price">$26</span></div>
+            <p data-i18n="menu:mains.roast_chicken.description">Lemon, thyme, roasted potatoes, pan jus.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Ember-Grilled Ribeye</h3><span class="price">$38</span></div>
-            <p>12 oz, smoked butter, charred onions, fries.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:mains.ribeye.name">Ember-Grilled Ribeye</h3><span class="price">$38</span></div>
+            <p data-i18n="menu:mains.ribeye.description">12 oz, smoked butter, charred onions, fries.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Cedar Plank Salmon</h3><span class="price">$29</span></div>
-            <p>Fennel slaw, new potatoes, herb sauce.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:mains.salmon.name">Cedar Plank Salmon</h3><span class="price">$29</span></div>
+            <p data-i18n="menu:mains.salmon.description">Fennel slaw, new potatoes, herb sauce.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Wild Mushroom Pappardelle</h3><span class="price">$22</span></div>
-            <p>Fresh pasta, roasted mushrooms, parmesan, sage. <span class="tag">Vegetarian</span></p>
+            <div class="menu-item-head"><h3 data-i18n="menu:mains.pappardelle.name">Wild Mushroom Pappardelle</h3><span class="price">$22</span></div>
+            <p><span data-i18n="menu:mains.pappardelle.description">Fresh pasta, roasted mushrooms, parmesan, sage.</span> <span class="tag" data-i18n="menu:tags.vegetarian">Vegetarian</span></p>
           </article>
         </div>
 
         <div class="menu-panel" id="desserts" role="tabpanel" hidden>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Burnt Basque Cheesecake</h3><span class="price">$10</span></div>
-            <p>Seasonal fruit compote.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:desserts.cheesecake.name">Burnt Basque Cheesecake</h3><span class="price">$10</span></div>
+            <p data-i18n="menu:desserts.cheesecake.description">Seasonal fruit compote.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Dark Chocolate Pot</h3><span class="price">$9</span></div>
-            <p>Olive oil, sea salt, shortbread.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:desserts.chocolate_pot.name">Dark Chocolate Pot</h3><span class="price">$9</span></div>
+            <p data-i18n="menu:desserts.chocolate_pot.description">Olive oil, sea salt, shortbread.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Roasted Stone Fruit</h3><span class="price">$9</span></div>
-            <p>Vanilla ice cream, almond crumble.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:desserts.stone_fruit.name">Roasted Stone Fruit</h3><span class="price">$9</span></div>
+            <p data-i18n="menu:desserts.stone_fruit.description">Vanilla ice cream, almond crumble.</p>
           </article>
         </div>
 
         <div class="menu-panel" id="drinks" role="tabpanel" hidden>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Smoked Old Fashioned</h3><span class="price">$14</span></div>
-            <p>Bourbon, demerara, orange, applewood smoke.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:drinks.old_fashioned.name">Smoked Old Fashioned</h3><span class="price">$14</span></div>
+            <p data-i18n="menu:drinks.old_fashioned.description">Bourbon, demerara, orange, applewood smoke.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Thyme Spritz</h3><span class="price">$12</span></div>
-            <p>Aperitivo, sparkling wine, thyme, grapefruit.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:drinks.thyme_spritz.name">Thyme Spritz</h3><span class="price">$12</span></div>
+            <p data-i18n="menu:drinks.thyme_spritz.description">Aperitivo, sparkling wine, thyme, grapefruit.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>House Wine</h3><span class="price">$10</span></div>
-            <p>Red, white, or rosé by the glass.</p>
+            <div class="menu-item-head"><h3 data-i18n="menu:drinks.house_wine.name">House Wine</h3><span class="price">$10</span></div>
+            <p data-i18n="menu:drinks.house_wine.description">Red, white, or rosé by the glass.</p>
           </article>
           <article class="menu-item">
-            <div class="menu-item-head"><h3>Garden Lemonade</h3><span class="price">$6</span></div>
-            <p>Fresh lemon, mint, cucumber. <span class="tag">Non-alcoholic</span></p>
+            <div class="menu-item-head"><h3 data-i18n="menu:drinks.lemonade.name">Garden Lemonade</h3><span class="price">$6</span></div>
+            <p><span data-i18n="menu:drinks.lemonade.description">Fresh lemon, mint, cucumber.</span> <span class="tag" data-i18n="menu:tags.non_alcoholic">Non-alcoholic</span></p>
           </article>
         </div>
       </div>
@@ -186,31 +194,31 @@
     <section class="section" id="events">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Every week</p>
-          <h2>At the hearth</h2>
+          <p class="eyebrow" data-i18n="events.eyebrow">Every week</p>
+          <h2 data-i18n="events.title">At the hearth</h2>
         </div>
 
         <div class="events">
           <article class="event-card">
-            <p class="event-day">Wednesdays</p>
-            <h3>Cellar Night</h3>
-            <p>Half-price bottles from the cellar list, paired with a short menu of small plates from the oven.</p>
-            <p class="event-meta">5:00 pm – close</p>
-            <a href="#reserve" data-book-day="3">Book a Wednesday &rarr;</a>
+            <p class="event-day" data-i18n="events.wednesday.day">Wednesdays</p>
+            <h3 data-i18n="events.wednesday.title">Cellar Night</h3>
+            <p data-i18n="events.wednesday.text">Half-price bottles from the cellar list, paired with a short menu of small plates from the oven.</p>
+            <p class="event-meta" data-i18n="events.wednesday.meta">5:00 pm – close</p>
+            <a href="#reserve" data-book-day="3" data-i18n="events.wednesday.link">Book a Wednesday &rarr;</a>
           </article>
           <article class="event-card">
-            <p class="event-day">Fridays</p>
-            <h3>Fire Feast</h3>
-            <p>Five courses cooked entirely over the fire, served family-style. The menu changes every week.</p>
-            <p class="event-meta">$65 per person &middot; two seatings</p>
-            <a href="#reserve" data-book-day="5">Book a Friday &rarr;</a>
+            <p class="event-day" data-i18n="events.friday.day">Fridays</p>
+            <h3 data-i18n="events.friday.title">Fire Feast</h3>
+            <p data-i18n="events.friday.text">Five courses cooked entirely over the fire, served family-style. The menu changes every week.</p>
+            <p class="event-meta" data-i18n="events.friday.meta">$65 per person &middot; two seatings</p>
+            <a href="#reserve" data-book-day="5" data-i18n="events.friday.link">Book a Friday &rarr;</a>
           </article>
           <article class="event-card">
-            <p class="event-day">Sundays</p>
-            <h3>Sunday Roast</h3>
-            <p>A slow-roasted joint, crisp potatoes, and all the trimmings. Come early &mdash; it runs out.</p>
-            <p class="event-meta">From 11:00 am</p>
-            <a href="#reserve" data-book-day="0">Book a Sunday &rarr;</a>
+            <p class="event-day" data-i18n="events.sunday.day">Sundays</p>
+            <h3 data-i18n="events.sunday.title">Sunday Roast</h3>
+            <p data-i18n="events.sunday.text">A slow-roasted joint, crisp potatoes, and all the trimmings. Come early &mdash; it runs out.</p>
+            <p class="event-meta" data-i18n="events.sunday.meta">From 11:00 am</p>
+            <a href="#reserve" data-book-day="0" data-i18n="events.sunday.link">Book a Sunday &rarr;</a>
           </article>
         </div>
       </div>
@@ -220,18 +228,18 @@
     <section class="section section-alt" id="visit">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Visit us</p>
-          <h2>Hours &amp; location</h2>
+          <p class="eyebrow" data-i18n="visit.eyebrow">Visit us</p>
+          <h2 data-i18n="visit.title">Hours &amp; location</h2>
         </div>
 
         <div class="cards">
           <div class="card">
-            <h3>Hours</h3>
+            <h3 data-i18n="visit.hours.title">Hours</h3>
             <table class="hours">
-              <tr data-days="1"><th scope="row">Mon</th><td>Closed</td></tr>
-              <tr data-days="2,3,4"><th scope="row">Tue – Thu</th><td>5:00 pm – 10:00 pm</td></tr>
-              <tr data-days="5,6"><th scope="row">Fri – Sat</th><td>5:00 pm – 11:00 pm</td></tr>
-              <tr data-days="0"><th scope="row">Sun</th><td>11:00 am – 9:00 pm</td></tr>
+              <tr data-days="1"><th scope="row" data-i18n="visit.hours.mon">Mon</th><td data-i18n="visit.hours.closed">Closed</td></tr>
+              <tr data-days="2,3,4"><th scope="row" data-i18n="visit.hours.tue_thu">Tue – Thu</th><td data-i18n="visit.hours.tue_thu_hours">5:00 pm – 10:00 pm</td></tr>
+              <tr data-days="5,6"><th scope="row" data-i18n="visit.hours.fri_sat">Fri – Sat</th><td data-i18n="visit.hours.fri_sat_hours">5:00 pm – 11:00 pm</td></tr>
+              <tr data-days="0"><th scope="row" data-i18n="visit.hours.sun">Sun</th><td data-i18n="visit.hours.sun_hours">11:00 am – 9:00 pm</td></tr>
             </table>
             <p class="status" data-open-status hidden>
               <span class="status-dot" aria-hidden="true"></span><span class="status-text"></span>
@@ -239,19 +247,19 @@
           </div>
 
           <div class="card">
-            <h3>Find us</h3>
+            <h3 data-i18n="visit.find.title">Find us</h3>
             <address>
               123 Main Street<br>
               Your City, ST 00000
             </address>
-            <p class="muted">Street parking available. Two blocks from Central Station.</p>
+            <p class="muted" data-i18n="visit.find.note">Street parking available. Two blocks from Central Station.</p>
           </div>
 
           <div class="card">
-            <h3>Get in touch</h3>
+            <h3 data-i18n="visit.contact.title">Get in touch</h3>
             <p><a href="tel:+15550100199">(555) 010-0199</a></p>
             <p><a href="mailto:hello@example.com">hello@example.com</a></p>
-            <p class="muted">For parties of 8 or more, please call us directly.</p>
+            <p class="muted" data-i18n="visit.contact.note">For parties of 8 or more, please call us directly.</p>
           </div>
         </div>
       </div>
@@ -261,30 +269,30 @@
     <section class="section" id="faq">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Good to know</p>
-          <h2>Questions, answered</h2>
+          <p class="eyebrow" data-i18n="faq.eyebrow">Good to know</p>
+          <h2 data-i18n="faq.title">Questions, answered</h2>
         </div>
 
         <div class="faq-list">
           <details>
-            <summary>Do you take walk-ins?</summary>
-            <p>Always. The bar and a handful of tables are kept for walk-ins every night. On Fridays and Saturdays we'd still recommend booking.</p>
+            <summary data-i18n="faq.walk_ins.question">Do you take walk-ins?</summary>
+            <p data-i18n="faq.walk_ins.answer">Always. The bar and a handful of tables are kept for walk-ins every night. On Fridays and Saturdays we'd still recommend booking.</p>
           </details>
           <details>
-            <summary>Can you cater for allergies and dietary needs?</summary>
-            <p>Most dishes can be adapted &mdash; add a note to your reservation or tell your server. Our kitchen handles nuts, gluten, dairy, and shellfish, so we can't guarantee any dish is completely free of traces.</p>
+            <summary data-i18n="faq.dietary.question">Can you cater for allergies and dietary needs?</summary>
+            <p data-i18n="faq.dietary.answer">Most dishes can be adapted &mdash; add a note to your reservation or tell your server. Our kitchen handles nuts, gluten, dairy, and shellfish, so we can't guarantee any dish is completely free of traces.</p>
           </details>
           <details>
-            <summary>Are children welcome?</summary>
-            <p>Yes. We have high chairs, and the kitchen is happy to make smaller portions of most mains.</p>
+            <summary data-i18n="faq.children.question">Are children welcome?</summary>
+            <p data-i18n="faq.children.answer">Yes. We have high chairs, and the kitchen is happy to make smaller portions of most mains.</p>
           </details>
           <details>
-            <summary>Do you host private events?</summary>
-            <p>We do. For groups of 8 or more, or to hire the whole restaurant on a Monday, give us a call and we'll put a menu together.</p>
+            <summary data-i18n="faq.private_events.question">Do you host private events?</summary>
+            <p data-i18n="faq.private_events.answer">We do. For groups of 8 or more, or to hire the whole restaurant on a Monday, give us a call and we'll put a menu together.</p>
           </details>
           <details>
-            <summary>Is there parking nearby?</summary>
-            <p>There's street parking on Main Street and the surrounding blocks, and Central Station is a two-block walk.</p>
+            <summary data-i18n="faq.parking.question">Is there parking nearby?</summary>
+            <p data-i18n="faq.parking.answer">There's street parking on Main Street and the surrounding blocks, and Central Station is a two-block walk.</p>
           </details>
         </div>
       </div>
@@ -294,9 +302,9 @@
     <section class="section section-dark" id="reserve">
       <div class="container reserve-grid">
         <div>
-          <p class="eyebrow">Reservations</p>
-          <h2>Book a table</h2>
-          <p>
+          <p class="eyebrow" data-i18n="reserve.eyebrow">Reservations</p>
+          <h2 data-i18n="reserve.title">Book a table</h2>
+          <p data-i18n="reserve.text">
             Tell us when you'd like to come in and we'll confirm by email.
             Walk-ins are always welcome at the bar.
           </p>
@@ -304,24 +312,24 @@
 
         <form class="reserve-form" id="reserve-form" novalidate>
           <div class="field">
-            <label for="name">Name</label>
+            <label for="name" data-i18n="reserve.name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="email">Email</label>
+            <label for="email" data-i18n="reserve.email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" required>
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="date">Date</label>
+              <label for="date" data-i18n="reserve.date">Date</label>
               <input type="date" id="date" name="date" required>
             </div>
             <div class="field">
-              <label for="time">Time</label>
+              <label for="time" data-i18n="reserve.time">Time</label>
               <input type="time" id="time" name="time" required>
             </div>
             <div class="field">
-              <label for="guests">Guests</label>
+              <label for="guests" data-i18n="reserve.guests">Guests</label>
               <select id="guests" name="guests" required>
                 <option value="1">1</option>
                 <option value="2" selected>2</option>
@@ -334,11 +342,11 @@
             </div>
           </div>
           <div class="field">
-            <label for="notes">Notes <span class="optional">(optional)</span></label>
-            <textarea id="notes" name="notes" rows="3" placeholder="Allergies, occasions, seating preferences…"></textarea>
+            <label for="notes"><span data-i18n="reserve.notes">Notes</span> <span class="optional" data-i18n="reserve.optional">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Allergies, occasions, seating preferences…" data-i18n-placeholder="reserve.notes_placeholder"></textarea>
           </div>
 
-          <button type="submit" class="btn">Request reservation</button>
+          <button type="submit" class="btn" data-i18n="reserve.submit">Request reservation</button>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -348,11 +356,15 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="logo">Ember <span>&amp;</span> Thyme</p>
-      <p>&copy; <span id="year"></span> Ember &amp; Thyme. All rights reserved.</p>
+      <label class="lang-switch" hidden>
+        <span data-i18n="nav.language">Language</span>
+        <select id="language-select"></select>
+      </label>
+      <p>&copy; <span id="year"></span> Ember &amp; Thyme. <span data-i18n="footer.rights">All rights reserved.</span></p>
     </div>
   </footer>
 
-  <a href="#top" class="to-top" aria-label="Back to top">&uarr;</a>
+  <a href="#top" class="to-top" aria-label="Back to top" data-i18n-aria-label="nav.back_to_top">&uarr;</a>
 
   <script src="script.js"></script>
 </body>

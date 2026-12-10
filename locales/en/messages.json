@@ -1,0 +1,16 @@
+{
+  "status": {
+    "open_until": "Open now · until {time}",
+    "opens_today": "Closed now · opens today at {time}",
+    "opens_tomorrow": "Closed now · opens tomorrow at {time}",
+    "opens_on_day": "Closed now · opens {day} at {time}",
+    "closed": "Closed"
+  },
+  "form": {
+    "closed_day": "Sorry, we're closed on Mondays. Please pick another day.",
+    "outside_hours": "On that day we're open from {open} to {close}.",
+    "incomplete": "Please fill in your name, a valid email, and a date and time.",
+    "confirmation_one": "Thanks, {name}! We've noted your request for 1 guest on {when}.",
+    "confirmation_other": "Thanks, {name}! We've noted your request for {count} guests on {when}."
+  }
+}

@@ -230,6 +230,9 @@ a { color: var(--ember); }
 
 .hero .eyebrow { color: var(--gold); }
 
+/* The headline's line break comes from a line break in the text itself */
+.hero h1 { white-space: pre-line; }
+
 .hero-text {
   max-width: 34rem;
   font-size: 1.15rem;
@@ -649,6 +652,21 @@ textarea { resize: vertical; }
 }
 
 .footer-inner p { margin: 0; }
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 400;
+  color: inherit;
+}
+
+.lang-switch[hidden] { display: none; }
+
+.lang-switch select {
+  width: auto;
+  padding: 0.35em 0.6em;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 800px) {

@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Ember & Thyme | Seasonal Wood-Fired Kitchen",
+    "description": "Ember & Thyme — a neighborhood restaurant serving seasonal, wood-fired cooking."
+  },
+  "nav": {
+    "toggle": "Toggle navigation",
+    "about": "About",
+    "menu": "Menu",
+    "events": "Events",
+    "visit": "Visit",
+    "faq": "FAQ",
+    "reserve": "Reserve",
+    "back_to_top": "Back to top",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "Seasonal · Wood-fired · Local",
+    "title": "Simple food,\ncooked over fire.",
+    "text": "A neighborhood kitchen where the menu follows the seasons and every dish starts at the hearth.",
+    "book": "Book a table",
+    "view_menu": "View the menu"
+  },
+  "about": {
+    "eyebrow": "Our story",
+    "title": "A table for the whole neighborhood",
+    "paragraph_1": "Ember & Thyme opened with one idea: cook honest food with ingredients from farms we know by name. Our wood-fired oven is the heart of the kitchen, and almost everything on the menu passes through it.",
+    "paragraph_2": "Whether you're stopping in for a quick weeknight dinner or celebrating something big, we'll save you a seat.",
+    "highlights": {
+      "wood_fired": {
+        "title": "Wood-fired",
+        "text": "Oak and applewood give every dish its character."
+      },
+      "seasonal": {
+        "title": "Seasonal",
+        "text": "The menu changes with what's growing nearby."
+      },
+      "well_poured": {
+        "title": "Well-poured",
+        "text": "A short, thoughtful list of wines and cocktails."
+      }
+    }
+  },
+  "events": {
+    "eyebrow": "Every week",
+    "title": "At the hearth",
+    "wednesday": {
+      "day": "Wednesdays",
+      "title": "Cellar Night",
+      "text": "Half-price bottles from the cellar list, paired with a short menu of small plates from the oven.",
+      "meta": "5:00 pm – close",
+      "link": "Book a Wednesday →"
+    },
+    "friday": {
+      "day": "Fridays",
+      "title": "Fire Feast",
+      "text": "Five courses cooked entirely over the fire, served family-style. The menu changes every week.",
+      "meta": "$65 per person · two seatings",
+      "link": "Book a Friday →"
+    },
+    "sunday": {
+      "day": "Sundays",
+      "title": "Sunday Roast",
+      "text": "A slow-roasted joint, crisp potatoes, and all the trimmings. Come early — it runs out.",
+      "meta": "From 11:00 am",
+      "link": "Book a Sunday →"
+    }
+  },
+  "visit": {
+    "eyebrow": "Visit us",
+    "title": "Hours & location",
+    "hours": {
+      "title": "Hours",
+      "mon": "Mon",
+      "closed": "Closed",
+      "tue_thu": "Tue – Thu",
+      "tue_thu_hours": "5:00 pm – 10:00 pm",
+      "fri_sat": "Fri – Sat",
+      "fri_sat_hours": "5:00 pm – 11:00 pm",
+      "sun": "Sun",
+      "sun_hours": "11:00 am – 9:00 pm"
+    },
+    "find": {
+      "title": "Find us",
+      "note": "Street parking available. Two blocks from Central Station."
+    },
+    "contact": {
+      "title": "Get in touch",
+      "note": "For parties of 8 or more, please call us directly."
+    }
+  },
+  "faq": {
+    "eyebrow": "Good to know",
+    "title": "Questions, answered",
+    "walk_ins": {
+      "question": "Do you take walk-ins?",
+      "answer": "Always. The bar and a handful of tables are kept for walk-ins every night. On Fridays and Saturdays we'd still recommend booking."
+    },
+    "dietary": {
+      "question": "Can you cater for allergies and dietary needs?",
+      "answer": "Most dishes can be adapted — add a note to your reservation or tell your server. Our kitchen handles nuts, gluten, dairy, and shellfish, so we can't guarantee any dish is completely free of traces."
+    },
+    "children": {
+      "question": "Are children welcome?",
+      "answer": "Yes. We have high chairs, and the kitchen is happy to make smaller portions of most mains."
+    },
+    "private_events": {
+      "question": "Do you host private events?",
+      "answer": "We do. For groups of 8 or more, or to hire the whole restaurant on a Monday, give us a call and we'll put a menu together."
+    },
+    "parking": {
+      "question": "Is there parking nearby?",
+      "answer": "There's street parking on Main Street and the surrounding blocks, and Central Station is a two-block walk."
+    }
+  },
+  "reserve": {
+    "eyebrow": "Reservations",
+    "title": "Book a table",
+    "text": "Tell us when you'd like to come in and we'll confirm by email. Walk-ins are always welcome at the bar.",
+    "name": "Name",
+    "email": "Email",
+    "date": "Date",
+    "time": "Time",
+    "guests": "Guests",
+    "notes": "Notes",
+    "optional": "(optional)",
+    "notes_placeholder": "Allergies, occasions, seating preferences…",
+    "submit": "Request reservation"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

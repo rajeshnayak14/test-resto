@@ -10,7 +10,161 @@ const OPENING_HOURS = {
   6: ['17:00', '23:00'],
 };
 
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// ----- Translations -----
+// English is the default: it is written in index.html and in DEFAULT_MESSAGES
+// below, and mirrored in locales/en/*.json, which is the source for translators.
+// Any other language is loaded from locales/<code>/*.json. Text that has no
+// translation stays in English.
+//
+// To try a language, open the site with ?lang=<code> (for example ?lang=es).
+// To offer it in the footer language menu, add its code to LANGUAGES.
+const DEFAULT_LANGUAGE = 'en';
+const LANGUAGES = ['en'];
+const LOCALE_FILES = ['common', 'menu', 'messages'];
+const RTL_LANGUAGES = ['ar', 'fa', 'he', 'ur'];
+
+// Text produced by this script. Keep in sync with locales/en/messages.json.
+const DEFAULT_MESSAGES = {
+  status: {
+    open_until: 'Open now · until {time}',
+    opens_today: 'Closed now · opens today at {time}',
+    opens_tomorrow: 'Closed now · opens tomorrow at {time}',
+    opens_on_day: 'Closed now · opens {day} at {time}',
+    closed: 'Closed',
+  },
+  form: {
+    closed_day: "Sorry, we're closed on Mondays. Please pick another day.",
+    outside_hours: "On that day we're open from {open} to {close}.",
+    incomplete: 'Please fill in your name, a valid email, and a date and time.',
+    confirmation_one: "Thanks, {name}! We've noted your request for 1 guest on {when}.",
+    confirmation_other: "Thanks, {name}! We've noted your request for {count} guests on {when}.",
+  },
+};
+
+let currentLanguage = DEFAULT_LANGUAGE;
+let dateLocale; // undefined = the visitor's own locale, used for the English site
+const translations = { messages: DEFAULT_MESSAGES };
+
+const lookup = (object, path) =>
+  path.split('.').reduce((value, part) => (value == null ? undefined : value[part]), object);
+
+// t('nav.about') reads common.json; t('menu:tabs.mains') reads menu.json.
+// {placeholders} are filled from `values`. Returns null when there is no text.
+function t(key, values = {}) {
+  const [file, path] = key.includes(':') ? key.split(':') : ['common', key];
+  let text = lookup(translations[file], path);
+  if (typeof text !== 'string' && file === 'messages') text = lookup(DEFAULT_MESSAGES, path);
+  if (typeof text !== 'string') return null;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
+}
+
+// Picks the wording for a count ("1 guest" / "2 guests") using the language's plural rules
+function tPlural(key, count, values = {}) {
+  let category = 'other';
+  try {
+    category = new Intl.PluralRules(currentLanguage).select(count);
+  } catch {
+    // Unknown language code: fall back to the general form
+  }
+  const allValues = { ...values, count };
+  const exact = lookup(translations.messages, `${key.split(':')[1]}_${category}`);
+  return typeof exact === 'string' ? t(`${key}_${category}`, allValues) : t(`${key}_other`, allValues);
+}
+
+function chooseLanguage() {
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  let saved = null;
+  try {
+    saved = localStorage.getItem('language');
+  } catch {
+    // Storage can be unavailable (private mode, local files)
+  }
+  const fromBrowser = (navigator.languages || [])
+    .map((code) => code.split('-')[0])
+    .find((code) => LANGUAGES.includes(code));
+
+  const choice = fromUrl || saved || fromBrowser || DEFAULT_LANGUAGE;
+  return /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(choice) ? choice : DEFAULT_LANGUAGE;
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const text = t(element.dataset.i18n);
+    if (text !== null) element.textContent = text;
+  });
+
+  ['aria-label', 'placeholder', 'content'].forEach((attribute) => {
+    document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((element) => {
+      const text = t(element.getAttribute(`data-i18n-${attribute}`));
+      if (text !== null) element.setAttribute(attribute, text);
+    });
+  });
+}
+
+async function loadLanguage(language) {
+  if (language === DEFAULT_LANGUAGE) return;
+
+  const loaded = await Promise.all(
+    LOCALE_FILES.map(async (file) => {
+      try {
+        const response = await fetch(`locales/${language}/${file}.json`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return [file, await response.json()];
+      } catch (error) {
+        console.warn(`No "${language}" translation for ${file}.json, showing English instead.`, error);
+        return null;
+      }
+    })
+  );
+
+  const found = loaded.filter(Boolean);
+  if (found.length === 0) return;
+
+  found.forEach(([file, data]) => {
+    translations[file] = data;
+  });
+
+  currentLanguage = language;
+  try {
+    dateLocale = Intl.DateTimeFormat.supportedLocalesOf(language)[0];
+  } catch {
+    dateLocale = undefined;
+  }
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = RTL_LANGUAGES.includes(language.split('-')[0]) ? 'rtl' : 'ltr';
+  applyTranslations();
+}
+
+// Footer language menu: shown once there is more than one language to choose from
+function setUpLanguageMenu() {
+  const codes = [...new Set([...LANGUAGES, currentLanguage])];
+  if (codes.length < 2) return;
+
+  const select = document.getElementById('language-select');
+  codes.forEach((code) => {
+    let label = code;
+    try {
+      label = new Intl.DisplayNames([code], { type: 'language' }).of(code) || code;
+    } catch {
+      // Keep the bare code as the label
+    }
+    select.add(new Option(label, code, false, code === currentLanguage));
+  });
+
+  select.addEventListener('change', () => {
+    try {
+      localStorage.setItem('language', select.value);
+    } catch {
+      // The choice still applies through the URL below
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', select.value);
+    window.location.href = url.href;
+  });
+
+  document.querySelector('.lang-switch').hidden = false;
+}
 
 // ----- Helpers -----
 const pad = (number) => String(number).padStart(2, '0');
@@ -19,7 +173,11 @@ const toISODate = (date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
 const formatTime = (time) =>
-  new Date(`2000-01-01T${time}`).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  new Date(`2000-01-01T${time}`).toLocaleTimeString(dateLocale, { hour: 'numeric', minute: '2-digit' });
+
+// 1 January 2023 was a Sunday, so adding the weekday number gives that weekday
+const dayName = (weekday) =>
+  new Date(2023, 0, 1 + weekday).toLocaleDateString(dateLocale, { weekday: 'long' });
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,10 +204,10 @@ const panels = document.querySelectorAll('.menu-panel');
 
 tabs.forEach((tab) => {
   tab.addEventListener('click', () => {
-    tabs.forEach((t) => {
-      const isActive = t === tab;
-      t.classList.toggle('active', isActive);
-      t.setAttribute('aria-selected', String(isActive));
+    tabs.forEach((other) => {
+      const isActive = other === tab;
+      other.classList.toggle('active', isActive);
+      other.setAttribute('aria-selected', String(isActive));
     });
     panels.forEach((panel) => {
       panel.hidden = panel.id !== tab.dataset.target;
@@ -65,7 +223,7 @@ function openStatus(now = new Date()) {
   const todayHours = OPENING_HOURS[today];
 
   if (todayHours && current >= todayHours[0] && current < todayHours[1]) {
-    return { open: true, text: `Open now · until ${formatTime(todayHours[1])}` };
+    return { open: true, text: t('messages:status.open_until', { time: formatTime(todayHours[1]) }) };
   }
 
   // Otherwise find the next time the doors open
@@ -75,11 +233,13 @@ function openStatus(now = new Date()) {
     if (!hours) continue;
     if (offset === 0 && current >= hours[0]) continue; // already closed for today
 
-    const when = offset === 0 ? 'today' : offset === 1 ? 'tomorrow' : DAY_NAMES[day];
-    return { open: false, text: `Closed now · opens ${when} at ${formatTime(hours[0])}` };
+    const time = formatTime(hours[0]);
+    if (offset === 0) return { open: false, text: t('messages:status.opens_today', { time }) };
+    if (offset === 1) return { open: false, text: t('messages:status.opens_tomorrow', { time }) };
+    return { open: false, text: t('messages:status.opens_on_day', { day: dayName(day), time }) };
   }
 
-  return { open: false, text: 'Closed' };
+  return { open: false, text: t('messages:status.closed') };
 }
 
 function showOpenStatus() {
@@ -118,10 +278,10 @@ function checkOpeningHours() {
 
   const hours = OPENING_HOURS[new Date(`${dateInput.value}T00:00`).getDay()];
   if (!hours) {
-    dateInput.setCustomValidity("Sorry, we're closed on Mondays. Please pick another day.");
+    dateInput.setCustomValidity(t('messages:form.closed_day'));
   } else if (timeInput.value && (timeInput.value < hours[0] || timeInput.value > hours[1])) {
     timeInput.setCustomValidity(
-      `On that day we're open from ${formatTime(hours[0])} to ${formatTime(hours[1])}.`
+      t('messages:form.outside_hours', { open: formatTime(hours[0]), close: formatTime(hours[1]) })
     );
   }
 }
@@ -135,9 +295,7 @@ form.addEventListener('submit', (event) => {
 
   if (!form.checkValidity()) {
     const hoursProblem = [dateInput, timeInput].find((input) => input.validity.customError);
-    message.textContent = hoursProblem
-      ? hoursProblem.validationMessage
-      : 'Please fill in your name, a valid email, and a date and time.';
+    message.textContent = hoursProblem ? hoursProblem.validationMessage : t('messages:form.incomplete');
     message.className = 'form-message error';
     form.reportValidity();
     return;
@@ -148,7 +306,7 @@ form.addEventListener('submit', (event) => {
   const guests = Number(data.get('guests'));
   const date = new Date(`${data.get('date')}T${data.get('time')}`);
 
-  const when = date.toLocaleString(undefined, {
+  const when = date.toLocaleString(dateLocale, {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
@@ -158,7 +316,7 @@ form.addEventListener('submit', (event) => {
 
   // NOTE: This is a front-end demo — nothing is sent anywhere yet.
   // Connect this to your booking system or a form backend to receive requests.
-  message.textContent = `Thanks, ${name}! We've noted your request for ${guests} ${guests === 1 ? 'guest' : 'guests'} on ${when}.`;
+  message.textContent = tPlural('messages:form.confirmation', guests, { name, when });
   message.className = 'form-message success';
   form.reset();
 });
@@ -285,3 +443,10 @@ toggleToTop();
 
 // ----- Footer year -----
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ----- Load the visitor's language -----
+// Runs last: once a translation has loaded, refresh the text this script produced.
+loadLanguage(chooseLanguage()).then(() => {
+  showOpenStatus();
+  setUpLanguageMenu();
+});
